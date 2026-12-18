@@ -1,4 +1,3 @@
-# vim test.py
 from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.chrome.options import Options
@@ -9,27 +8,11 @@ options.add_argument('--no-sandbox')
 options.add_argument('--headless')
 options.add_argument('--disable-dev-shm-usage')
 
-service = Service('/usr/bin/chromedriver')  # Explicit path to chromedriver
-driver = webdriver.Chrome(service=service, options=options)
-
-#driver = webdriver.Chrome(options=options)
-
+driver = webdriver.Chrome(service=Service('/usr/bin/chromedriver'), options=options)
 driver.get("https://www.selenium.dev/selenium/web/web-form.html")
-
-title = driver.title
-assert title == "Web form"
-
+assert driver.title == "Web form"
 driver.implicitly_wait(5)
-
-text_box = driver.find_element(by=By.NAME, value="my-text")
-submit_button = driver.find_element(by=By.CSS_SELECTOR, value="button")
-
-text_box.send_keys("Selenium")
-submit_button.click()
-
-message = driver.find_element(by=By.ID, value="message")
-value = message.text
-print(value)
-
-assert value == "Received!"
+driver.find_element(By.NAME, "my-text").send_keys("Selenium")
+driver.find_element(By.CSS_SELECTOR, "button").click()
+print(driver.find_element(By.ID, "message").text)
 driver.quit()

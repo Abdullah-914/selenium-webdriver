@@ -2,9 +2,7 @@ pipeline {
   agent any
   stages {
     stage('Test') {
-      steps {
-        sh 'python3 TestScriptApril042026.py'
-      }
+      steps { sh 'python3 firsttest.py' }
     }
-}
+  }
 }
